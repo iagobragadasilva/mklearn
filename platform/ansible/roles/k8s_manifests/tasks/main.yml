@@ -1,0 +1,19 @@
+---
+- name: Create temp dir for manifests
+  ansible.builtin.file:
+    path: "{{ manifests_dest }}"
+    state: directory
+    mode: '0755'
+
+- name: Copy manifests to host
+  ansible.builtin.copy:
+    src: "{{ manifests_src }}/"
+    dest: "{{ manifests_dest }}/"
+    mode: '0644'
+
+- name: Apply manifests in kubernetes
+  ansible.builtin.command:
+    cmd: "kubectl apply -f {{ manifests_dest }}/{{ item }}"
+  loop: "{{ manifests_files }}"
+  register: apply_result
+  changed_when: "'created' in apply_result.stdout or 'configured' in apply_result.stdout"

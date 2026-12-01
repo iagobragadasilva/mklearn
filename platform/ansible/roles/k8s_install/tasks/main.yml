@@ -1,0 +1,12 @@
+---
+- name: Get kubernetes script
+  ansible.builtin.get_url:
+    url: https://get.k3s.io
+    dest: /tmp/install_k3s.sh
+    mode: '0750'
+
+- name: Install environment
+  ansible.builtin.command:
+    cmd: /tmp/install_k3s.sh
+    creates: /usr/local/bin/k3s
+

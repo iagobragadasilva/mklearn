@@ -1,0 +1,35 @@
+[project]
+name = "configuration"
+version = "0.1.0"
+description = "A ansible project"
+readme = "README.md"
+requires-python = ">=3.9,<3.10"
+dependencies = ["ansible>=8.7.0"]
+
+[dependency-groups]
+dev = [
+  "ipdb >= 0.13.13",
+  "pytest >= 8.4.2",
+  "pytest-cov >= 7.0.0",
+  "ruff >= 0.14.11",
+]
+
+[tool.ruff]
+line-length = 79
+target-version = 'py39'
+
+[tool.ruff.lint]
+preview = true
+select = ['E', 'F', 'I', 'N', 'S', 'PL']
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+multiline-quotes = "single"
+docstring-quotes = "double"
+
+[tool.ruff.lint.per-file-ignores]
+"test/*" = ["S101", "PLC0415"]
+
+[tool.ruff.format]
+quote-style = 'single'
+preview = true

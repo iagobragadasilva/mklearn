@@ -1,0 +1,19 @@
+---
+- name: Setup cluster kubernetes
+  hosts: all
+  become: true
+  gather_facts: false
+
+  pre_tasks:
+    - name: Wait for connection
+      ansible.builtin.wait_for_connection:
+        delay: 5
+        timeout: 300
+
+    - name: Collect facts
+      ansible.builtin.setup:
+
+  roles:
+    - k8s_install
+    #- k8s_manifests
+

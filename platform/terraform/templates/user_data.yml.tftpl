@@ -1,0 +1,27 @@
+#cloud-config
+
+# Timezone
+timezone: ${timezone}
+
+# Users
+users:
+  - name: root
+    ssh_authorized_keys:
+      - ${root_ssh_key}
+  - name: ${username}
+    groups: sudo
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh_authorized_keys:
+      - ${ssh_key}
+
+# Password
+chpasswd:
+  list: |
+    root:${root_password}
+    ${username}:${password}
+  expire: false
+
+# Packages
+#packages:
+#  - openssh-server

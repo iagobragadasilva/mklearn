@@ -1,0 +1,5 @@
+[servers]
+%{ for vm in values(vms) ~}
+${vm.instance_name} ansible_host=${split("/", vm.ip_address)[0]} ansible_user=root
+%{ endfor ~}
+

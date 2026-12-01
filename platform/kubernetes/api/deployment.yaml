@@ -1,0 +1,24 @@
+# https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mklearn-api
+  namespace: default
+  labels:
+    app: mklearn-api
+spec:
+  selector:
+    matchLabels:
+      app: mklearn-api
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: mklearn-api
+    spec:
+      containers:
+      - name: mklearn-api
+        image: 192.168.122.200:30500/mklearn/api:efdc2d1
+        ports:
+        - containerPort: 8080
+          name: http

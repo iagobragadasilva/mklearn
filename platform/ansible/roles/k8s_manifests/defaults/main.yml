@@ -1,0 +1,6 @@
+manifests_src: "{{ playbook_dir }}/../../kubernetes"
+manifests_dest: "/tmp/mklearn-manifests"
+manifests_files:
+  - api/deployment.yaml
+  - api/service.yaml
+  - api/ingress.yaml

@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# OpenTofu / Terraform
+# ---------------------------------------------------------------------------
+# Plugins baixados pelo `tofu init` (recriáveis)
+.terraform/
+
+# Estado: contém detalhes da infra e pode conter dados sensíveis
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Logs de crash e planos salvos
+crash.log
+crash.*.log
+*.tfplan
+
+# Variáveis locais (senhas, chaves, etc.). Exemplos sem segredos ficam versionados.
+*.tfvars
+!*.tfvars.example
+
+# Credenciais do cli
+.terraformrc
+terraform.rc
+
+# ---------------------------------------------------------------------------
+# Ansible
+# ---------------------------------------------------------------------------
+.ansible/
+*.retry
+
+# Inventário gerado pelo OpenTofu
+platform/ansible/inventory.ini
+
+# ---------------------------------------------------------------------------
+# Python / uv (ambiente virtual e caches)
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# ---------------------------------------------------------------------------
+# Kubernetes / credenciais de cluster
+# ---------------------------------------------------------------------------
+.kube/
+kubeconfig
+*.kubeconfig
+
+# ---------------------------------------------------------------------------
+# Segredos / configuração local
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Editor / sistema operacional
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
