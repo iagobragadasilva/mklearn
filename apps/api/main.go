@@ -46,11 +46,6 @@ func Router() http.Handler {
 				}
 				writeJSON(w, http.StatusOK, data)
 			})
-			// Info
-			r.Get("/so", func(w http.ResponseWriter, r *http.Request) {
-				data := struct{}
-				writeJSON(w, http.StatusOK, data)
-			})
 		})
 	})
 
