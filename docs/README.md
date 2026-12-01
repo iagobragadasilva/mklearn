@@ -20,6 +20,8 @@ como ADR novo e supera o anterior.
 - [0008 — Manter Gitea e registry internos](adr/0008-manter-gitea-e-registry-internos.md)
 - [0009 — Sem TLS no laboratório](adr/0009-sem-tls-no-laboratorio.md)
 - [0010 — Publicar no GitHub com histórico limpo](adr/0010-publicar-github-historico-limpo.md)
+- [0011 — Laboratório em uma VM: fim do Gitea e das ferramentas](adr/0011-laboratorio-em-uma-vm.md)
+- [0012 — CI no GitHub Actions publicando no GHCR](adr/0012-ci-no-github-actions-com-ghcr.md)
 
 ## Guias de estudo
 
@@ -58,3 +60,7 @@ Git e GitHub:
 - [Desvincular o repositório local do GitHub](guides/git-remover-remote-github.md)
 - [README de perfil no GitHub](guides/github-profile-readme.md)
 - [GitHub Actions + GHCR (estudo)](guides/github-actions-ghcr.md)
+
+Segredos e ferramentas locais:
+
+- [Bitwarden CLI: sessão e segredos locais](guides/bitwarden-cli.md)
